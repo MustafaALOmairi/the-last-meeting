@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-l="en"><head><meta charset="utf-8">
+<title>The Last Meeting</title><link rel="icon" href="watch.webp">
+<meta name="description" content="Official website for The Last Meeting, a mystery short film by NOVA BEYOND PICTURES, built as a scroll journey through eight interactive cinematic worlds. Visitors hold a stopped watch, light up a phone, pass a glass over an old photograph, choose who to give up, search a dark forest with a light and find a wall of monitors that watched them. Then a teaser and the song. English and Arabic. An immersive movie site, WebGL film microsite.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=El+Messiri:wght@500;600&family=Alegreya+Sans:wght@400;500;700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* night forest, bone paper, one blood red. One palette in both themes. */
+:root{color-scheme:dark;--bg:#080c0b;--ink:#ece5d6;--dim:#a9aea5;--bone:#e6dcc6;--red:#8f1d18;--g:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Alegreya Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}h2{font-size:clamp(30px,4.4vw,52px)}h3{font-size:26px}p{margin:0 0 1em;max-width:62ch}
+[data-l=en] .ar,[data-l=ar] .en{display:none}[data-l=ar] body{font-family:Tajawal,sans-serif;line-height:1.8}[data-l=ar] h2,[data-l=ar] h3{font-family:"El Messiri",serif;font-weight:600;line-height:1.35}
+img,video{display:block;max-width:100%;height:auto}a{color:inherit}.band{padding:clamp(56px,8vw,112px) var(--g)}.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;background:var(--ink);color:#0b100e;border:0;font-family:inherit;font-size:17px;font-weight:700;line-height:1;text-decoration:none;cursor:pointer}.btn:hover{background:#fff}.btn.q{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px #ece5d688}.btn.q:hover{background:#ece5d61f}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+#teaser p{font-size:20px}</style></head><body>
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;align-items:center;gap:22px;padding:0 var(--g);height:64px;background:linear-gradient(#050807e6,#05080700)}
+nav a{text-decoration:none;font-size:16px;line-height:44px;white-space:nowrap}nav a:hover{text-decoration:underline;text-underline-offset:6px}nav .logo{font-family:Cinzel,serif;font-size:18px;margin-inline-end:auto}
+nav button{min-width:44px;height:44px;padding:0 8px;background:none;border:0;color:var(--ink);font:500 16px "Alegreya Sans",Tajawal,sans-serif;cursor:pointer;white-space:nowrap}nav button:hover{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:820px){nav{gap:8px}nav .l{display:none}}
+#worlds{position:relative;isolation:isolate}
+#bg{position:absolute;inset:0;z-index:-1}#stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#080c0b url(hero.webp) 50% 40%/cover}#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#stage.on{background:#080c0b}
+.w{height:210vh;position:relative}.w .s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:76px var(--g) clamp(28px,6vh,64px);touch-action:pan-y}
+.w h1,.w h2,.w p{text-shadow:0 1px 18px #000c,0 0 3px #0009}.w h2{font-size:clamp(32px,5.2vw,64px)}.w .c{font-family:Cinzel,"El Messiri",serif;font-size:19px;margin:0 0 .3em}.w p{margin:.6em 0 0;font-size:clamp(18px,1.5vw,21px);max-width:46ch}
+.mid{align-items:center;text-align:center}.hint{color:var(--ink);opacity:.86}
+.w .s::before{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#05080700,#050807c4);z-index:-1;pointer-events:none}
+.nogl .w .s{background:center/cover}#rail{position:fixed;z-index:8;inset-inline-end:14px;top:50%;transform:translateY(-50%);display:grid}#rail a{display:grid;place-items:center;width:32px;height:36px}#rail a::before{content:"";width:2px;height:14px;background:var(--ink);opacity:.45;transition:height .3s,opacity .3s}#rail a.on::before{height:32px;opacity:1}#rail[hidden]{display:none}
+@media(max-width:820px){#rail{display:none}}@media(max-height:560px){.w .s{padding-bottom:18px}}
+</style>
+<nav><a class="logo" href="#top" lang="en">The Last Meeting</a><a class="l" href="#teaser"><span class="en" lang="en">Teaser</span><span class="ar" lang="ar">الإعلان</span></a><a class="l" href="#music"><span class="en" lang="en">Music</span><span class="ar" lang="ar">الأغنية</span></a><a class="l rl" href="#ratings" hidden><span class="en" lang="en">Ratings</span><span class="ar" lang="ar">التقييمات</span></a><button id="snd" type="button" aria-pressed="false"><span class="en" lang="en">Sound off</span><span class="ar" lang="ar">الصوت مغلق</span></button><button id="lang" type="button">العربية</button></nav>
+<div id="rail" aria-hidden="true"></div>
+<main id="worlds"><div id="bg"><div id="stage" aria-hidden="true"><canvas id="gl"></canvas><canvas id="lv"></canvas></div></div>
+
+<style>#top h1{font-size:clamp(42px,9vw,128px);line-height:.96}#top .b{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}</style>
+<section class="w" id="top" data-w="forest"><div class="s mid"><h1 lang="en">The Last Meeting</h1><p><span class="en" lang="en">Three men. One message. A mystery that never ends.</span><span class="ar" lang="ar">ثلاثة رجال. رسالة واحدة. ولغز لا ينتهي.</span></p><div class="b"><button class="btn" id="enter" type="button"><span class="en" lang="en">Enter the forest</span><span class="ar" lang="ar">ادخل الغابة</span></button><a class="btn q" href="#teaser"><span class="en" lang="en">Watch the teaser</span><span class="ar" lang="ar">شاهد الإعلان</span></a></div></div></section>
+
+<style>
+#w{position:relative;display:block;width:min(66vh,86vw,600px);margin:auto auto 0;padding:0;border:0;background:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#w:active{cursor:grabbing}#w img{width:100%;pointer-events:none}#w svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#watch .s{justify-content:center}#watch p{margin:10px auto auto;font-size:22px}
+@media(min-width:821px){#invitation .s{justify-content:flex-start;padding-top:104px}#invitation p{max-width:30ch}[data-l=ar] #invitation .s{justify-content:flex-end}#story h2{font-size:clamp(30px,3.7vw,50px);max-width:5.4em}#story p{max-width:15ch}}
+</style>
+<section class="w" id="watch" data-w="watch"><div class="s mid"><button id="w" type="button" aria-describedby="wh"><img src="watch.webp" width="1000" height="1000" alt="A pocket watch stopped at six o'clock"><svg viewBox="0 0 1000 1000" aria-hidden="true"><g fill="#14110e"><path d="M491 640 494 352 500 330 506 352 509 640Z"/><path d="M488 550 490 745 500 772 510 745 512 550Z"/><circle cx="500" cy="588" r="17"/></g><g id="sec"><path d="M498 650 499 318 501 318 502 650Z" fill="#8f1d18"/><circle cx="500" cy="588" r="8" fill="#8f1d18"/></g></svg></button><p id="wh"><span class="en" lang="en">Hold the watch.</span><span class="ar" lang="ar">أمسك الساعة.</span></p></div></section>
+
+<section class="w" id="invitation" data-w="phone"><div class="s" id="ph"><p class="c"><span class="en" lang="en">Chapter I</span><span class="ar" lang="ar">الفصل الأول</span></p><h2><span class="en" lang="en">The Invitation</span><span class="ar" lang="ar">الدعوة</span></h2><p><span class="en" lang="en">Three phones lit up at the same second. The number that wrote to them does not exist.</span><span class="ar" lang="ar">أضاءت ثلاثة هواتف في الثانية نفسها. والرقم الذي أرسل إليها غير موجود.</span></p><button class="btn q" id="tap" type="button" style="align-self:flex-start;margin-top:20px"><span class="en" lang="en">Read the message</span><span class="ar" lang="ar">اقرأ الرسالة</span></button><p id="msgt" role="status" style="position:absolute;clip-path:inset(50%)"></p></div></section>
+
+<section class="w" id="story" data-w="photo"><div class="s" id="pw"><h2><span class="en" lang="en">They have never met.</span><span class="ar" lang="ar">لم يلتقوا من قبل.</span></h2><p><span class="en" lang="en">Pass the glass over the photograph.</span><span class="ar" lang="ar">مرّر العدسة فوق الصورة.</span></p></div></section>
+
+<style>
+#price .s{justify-content:center}#price h2{margin-bottom:.15em}.pick{display:grid;grid-template-columns:repeat(3,minmax(0,230px));gap:clamp(8px,1.6vw,22px);justify-content:center;width:100%;margin-top:clamp(14px,3vh,30px)}.pick button{padding:0;border:0;background:none;color:var(--ink);font:400 clamp(20px,2vw,26px) Cinzel,"El Messiri",serif;cursor:pointer;transition:opacity .6s,transform .6s}.pick img{width:100%;aspect-ratio:3/4;max-height:46vh;object-fit:cover;object-position:50% 0;margin-bottom:10px}.pick button:hover{transform:translateY(-6px)}.pick.done button{opacity:.8}.pick.done button.x{opacity:.16;transform:translateY(14px)}#noted{min-height:2em;font-size:22px}
+</style>
+<section class="w" id="price" data-w="price"><div class="s mid"><p class="c"><span class="en" lang="en">Chapter II. The Price of Survival</span><span class="ar" lang="ar">الفصل الثاني. ثمن النجاة</span></p><h2><span class="en" lang="en">Choose who stays.</span><span class="ar" lang="ar">اختر من سيبقى.</span></h2><div class="pick" id="pick"><button type="button" data-n="0" aria-pressed="false"><img src="adam.webp" width="576" height="720" alt=""><span class="en" lang="en">Adam</span><span class="ar" lang="ar">آدم</span></button><button type="button" data-n="1" aria-pressed="false"><img src="ziad.webp" width="576" height="720" alt=""><span class="en" lang="en">Ziad</span><span class="ar" lang="ar">زياد</span></button><button type="button" data-n="2" aria-pressed="false"><img src="sami.webp" width="576" height="720" alt=""><span class="en" lang="en">Sami</span><span class="ar" lang="ar">سامي</span></button></div><p id="noted" role="status"></p></div></section>
+
+<style>#wd{position:absolute;inset:0;pointer-events:none;margin:0;padding:0;list-style:none}#wd li{position:absolute;transform:translate(-50%,-50%);font:italic 400 clamp(21px,2.5vw,36px)/1.2 Cinzel,"El Messiri",serif;text-align:center;opacity:0;text-shadow:0 0 14px #000;width:max-content;max-width:42vw}#whispers .s{justify-content:flex-end}#wd .ar{font-style:normal}</style>
+<section class="w" id="whispers" data-w="whispers"><div class="s" id="lw"><ul id="wd"><li style="left:24%;top:24%"><span class="en" lang="en">He knows.</span><span class="ar" lang="ar">هو يعرف.</span></li><li style="left:74%;top:20%"><span class="en" lang="en">Look behind you.</span><span class="ar" lang="ar">انظر خلفك.</span></li><li style="left:22%;top:56%"><span class="en" lang="en">He is lying to you.</span><span class="ar" lang="ar">إنه يكذب عليك.</span></li><li style="left:77%;top:50%"><span class="en" lang="en">Three came in.</span><span class="ar" lang="ar">دخل ثلاثة.</span></li><li style="left:52%;top:37%"><span class="en" lang="en">Not all of you will leave.</span><span class="ar" lang="ar">لن تخرجوا جميعاً.</span></li></ul><p class="c"><span class="en" lang="en">Chapter III</span><span class="ar" lang="ar">الفصل الثالث</span></p><h2><span class="en" lang="en">The Whispers</span><span class="ar" lang="ar">الهمسات</span></h2><p><span class="en" lang="en">Sami hears them. Adam does not. Move your light.</span><span class="ar" lang="ar">سامي يسمعها. وآدم لا يسمعها. حرّك ضوءك.</span></p></div></section>
+
+<section class="w" id="heartbeat" data-w="seats"><div class="s" id="sw" style="cursor:pointer"><p class="c"><span class="en" lang="en">Chapter IV</span><span class="ar" lang="ar">الفصل الرابع</span></p><h2><span class="en" lang="en">A Heartbeat</span><span class="ar" lang="ar">نبضة قلب</span></h2><p><span class="en" lang="en">There are four seats now. Touch the dark.</span><span class="ar" lang="ar">المقاعد الآن أربعة. المس الظلام.</span></p></div></section>
+
+<style>
+#characters{height:auto;min-height:180vh}#characters .s{height:auto;min-height:100vh;min-height:100svh;justify-content:center;gap:20px;overflow:visible}#characters h2{text-align:center}
+.wall{display:grid;grid-template-columns:1fr 2.1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;width:min(1240px,100%);height:min(66vh,620px);margin:auto}.wall>*{position:relative;overflow:hidden;background:#0a1110;border:0;padding:0;color:var(--ink);font:inherit;text-align:start;box-shadow:inset 0 0 0 1px #9fc0b633}.wall button{cursor:pointer}.wall video,.wall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wall>*::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 2px,#00000047 2px 4px),radial-gradient(#0000 55%,#000a);pointer-events:none}.wall button>span{position:absolute;inset:auto 0 0;padding:26px 12px 8px;background:linear-gradient(#0000,#000c);z-index:1;font-weight:700;font-size:16px}.wall button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+#main{grid-column:2;grid-row:1/4}#main div{position:absolute;inset:auto 0 0;z-index:1;padding:80px 24px 18px;background:linear-gradient(#0000,#000d)}#main h3{font-size:clamp(24px,2.6vw,36px)}#main p{margin:.3em 0 0}
+#file{grid-column:3;grid-row:2/4;padding:16px 18px!important;font-size:17px!important;line-height:1.45;color:#b9ded0!important}#file b{display:block;font-size:20px;margin-bottom:8px}#file dl{margin:0;display:grid;gap:7px}#file dt{opacity:.75;font-size:15px}#file dd{margin:0;font-weight:700}
+@media(max-width:760px){.wall{height:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}.wall button{aspect-ratio:16/10}#main{grid-column:1/3;grid-row:1;aspect-ratio:1/1.05}#file{grid-column:1/3;grid-row:auto}#file dl{grid-template-columns:1fr 1fr}}
+</style>
+<section class="w" id="characters" data-w="observer"><div class="s"><h2><span class="en" lang="en">He was watching you too.</span><span class="ar" lang="ar">كان يراقبك أنت أيضاً.</span></h2><div class="wall"><div id="main"><img src="observer.webp" alt=""><video muted loop playsinline hidden></video><div><h3></h3><p></p></div></div></div></div></section>
+</main>
+<style>
+#teaser .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+#teaser video{width:100%;max-width:420px;aspect-ratio:9/16;background:#000;justify-self:end}
+.msg p{margin:0 0 .15em;max-width:none}.msg{font-family:Cinzel,serif;font-size:clamp(28px,4.6vw,60px);line-height:1.12}.msg .f{font:18px/1.5 "Alegreya Sans",Tajawal,sans-serif;color:var(--dim);margin-bottom:1em}.msg strong{font-weight:600;display:block;margin-top:.45em}[data-l=ar] .msg{font-family:"El Messiri",serif;line-height:1.4}
+.msg+p{margin-top:2em;color:var(--dim)}
+@media(max-width:760px){#teaser .in{grid-template-columns:minmax(0,1fr)}#teaser video{justify-self:center}}
+</style>
+<section class="band" id="teaser"><div class="in"><div><h2 style="margin-bottom:.6em"><span class="en" lang="en">The story</span><span class="ar" lang="ar">القصة</span></h2><p><span class="en" lang="en">Adam, Sami and Ziad follow the message into the forest and find a stone table waiting for them. Not one of them sent the invitation. Every watch has stopped at six.</span><span class="ar" lang="ar">يتبع آدم وسامي وزياد الرسالة إلى داخل الغابة، فيجدون طاولة حجرية بانتظارهم. لم يرسل أي منهم الدعوة، وكل الساعات توقفت عند السادسة.</span></p>
+<p><span class="en" lang="en">Then a photograph appears on the stone: the three of them, side by side, in 1926. The paths lead back to the table. The messages keep coming, and each one gives them a new reason not to trust the others.</span><span class="ar" lang="ar">ثم تظهر صورة فوق الحجر: الثلاثة جنباً إلى جنب، في عام 1926. كل الطرق تعيدهم إلى الطاولة. والرسائل لا تتوقف، وكل واحدة تعطيهم سبباً جديداً كي لا يثق أحدهم بالآخر.</span></p></div>
+<video controls playsinline preload="metadata" poster="teaser.webp" src="teaser.mp4" aria-label="Teaser"></video></div></section>
+
+<style>
+#music{background:#5e120f}#music .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,88px);align-items:center;max-width:1080px}#music img{width:100%}#music h2{margin-bottom:.35em}#music p{font-size:20px}
+.pl{display:flex;align-items:center;gap:16px;margin-top:26px;direction:ltr}.pl .btn{width:112px;justify-content:center;flex:none}.pl input{flex:1;height:44px;margin:0;accent-color:var(--ink);background:none;cursor:pointer}.pl output{font-variant-numeric:tabular-nums;width:3em}
+@media(max-width:700px){#music .in{grid-template-columns:minmax(0,1fr)}#music img{max-width:420px}}
+</style>
+<section class="band" id="music"><div class="in"><img src="cover.webp" width="900" height="1125" alt="Cover of the song A Hundred Years: a pocket watch in the dark" loading="lazy"><div><h2 lang="en">A Hundred Years</h2><p><span class="en" lang="en">The original song of the film, sung by someone who was at the table before any of them arrived.</span><span class="ar" lang="ar">الأغنية الأصلية للفلم، بصوت شخص كان عند الطاولة قبل أن يصلوا جميعاً.</span></p>
+<div class="pl"><button class="btn" id="pp" type="button"><span class="en" lang="en">Play</span><span class="ar" lang="ar">تشغيل</span></button><input id="sk" type="range" min="0" max="1000" value="0" aria-label="Song position"><output id="tm">1:21</output></div><audio id="au" src="song.mp3" preload="none"></audio></div></div></section>
+
+<style>
+#ratings{background:var(--bone);color:#1d1a14}#ratings .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}#ratings h2{margin-bottom:.6em}#ratings :focus-visible{outline-color:#1d1a14}
+#stars{border:0;padding:0;margin:0 0 18px;display:flex;gap:2px}#stars legend{padding:0;margin-bottom:4px;font-size:18px}#stars label{width:52px;height:52px;display:grid;place-items:center;cursor:pointer}#stars input{position:absolute;opacity:0;width:1px;height:1px}#stars svg{width:40px;height:40px}.st path{fill:none;stroke:#1d1a14;stroke-width:1.4}.st.f path{fill:var(--red);stroke:var(--red)}#stars input:focus-visible+svg{outline:2px solid #1d1a14;outline-offset:3px}
+#ratings form>label{display:block;margin-bottom:16px}#ratings form>label>span:first-child+span,#ratings form>label>span{margin-bottom:4px}#ratings [type=text],#ratings textarea{display:block;width:100%;padding:12px 14px;font:18px/1.45 "Alegreya Sans",Tajawal,sans-serif;color:#1d1a14;background:#f4eddc;border:1px solid #1d1a1477;border-radius:0}#ratings textarea{min-height:104px;resize:vertical}
+#ratings .btn{background:#1d1a14;color:var(--bone)}#ratings .btn:hover{background:#000}#ratings .btn:disabled{opacity:.55;cursor:default}#rmsg{margin:12px 0 0;min-height:1.6em;font-weight:500}
+.sum{display:flex;align-items:center;gap:26px;margin-bottom:26px}.sum b{font:400 84px/1 Cinzel,serif}.sum div{flex:1}.row{display:grid;grid-template-columns:1.2em 1fr 2em;gap:10px;align-items:center;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}.row i{height:9px;background:#1d1a1422}.row i::before{content:"";display:block;height:100%;width:var(--w);background:var(--red)}
+#rlist{list-style:none;margin:0;padding:0;max-height:460px;overflow-y:auto}#rlist li{padding:16px 0;border-top:1px solid #1d1a1433;overflow-wrap:anywhere}#rlist .h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-weight:700}#rlist .st{width:17px;height:17px}#rlist p{margin:4px 0 0}
+@media(max-width:760px){#ratings .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="ratings" hidden><div class="in"><form id="rf"><h2><span class="en" lang="en">Rate the teaser</span><span class="ar" lang="ar">قيّم الإعلان</span></h2>
+<fieldset id="stars"><legend><span class="en" lang="en">Your rating</span><span class="ar" lang="ar">تقييمك</span></legend><label><input type="radio" name="stars" id="s1" value="1" aria-label="1 / 5"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.2 6.7.8-5 4.6 1.4 6.7-6-3.4-6 3.4 1.4-6.7-5-4.6 6.7-.8z"/></svg></label><label><input type="radio" name="stars" id="s2" value="2" aria-label="2 / 5"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.2 6.7.8-5 4.6 1.4 6.7-6-3.4-6 3.4 1.4-6.7-5-4.6 6.7-.8z"/></svg></label><label><input type="radio" name="stars" id="s3" value="3" aria-label="3 / 5"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.2 6.7.8-5 4.6 1.4 6.7-6-3.4-6 3.4 1.4-6.7-5-4.6 6.7-.8z"/></svg></label><label><input type="radio" name="stars" id="s4" value="4" aria-label="4 / 5"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.2 6.7.8-5 4.6 1.4 6.7-6-3.4-6 3.4 1.4-6.7-5-4.6 6.7-.8z"/></svg></label><label><input type="radio" name="stars" id="s5" value="5" aria-label="5 / 5"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.2 6.7.8-5 4.6 1.4 6.7-6-3.4-6 3.4 1.4-6.7-5-4.6 6.7-.8z"/></svg></label></fieldset>
+<label><span class="en" lang="en">Name (optional)</span><span class="ar" lang="ar">الاسم (اختياري)</span><input type="text" id="rn" maxlength="40" autocomplete="nickname"></label>
+<label><span class="en" lang="en">Comment (optional, no spoilers)</span><span class="ar" lang="ar">تعليق (اختياري، دون حرق الأحداث)</span><textarea id="rt" maxlength="280"></textarea></label>
+<button class="btn" id="rb" type="submit"><span class="en" lang="en">Send rating</span><span class="ar" lang="ar">أرسل التقييم</span></button><p id="rmsg" role="status"></p></form>
+<div><div class="sum" id="sum" hidden><b id="avg"></b><div><div id="bars"></div><p id="cnt" style="margin:8px 0 0"></p></div></div><p id="none"><span class="en" lang="en">No ratings yet. The first one is yours.</span><span class="ar" lang="ar">لا توجد تقييمات بعد. كن أول من يقيّم.</span></p><ul id="rlist" tabindex="0" aria-label="Comments"></ul></div></div></section>
+
+<style>
+footer{position:relative;min-height:620px;display:flex;align-items:flex-end;isolation:isolate}footer>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}footer>div{width:100%;padding:220px var(--g) 30px;background:linear-gradient(#5e120f00,#080c0bb0 45%,#080c0b)}
+footer h2{margin-bottom:1.3em;text-align:center}footer .r{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;max-width:1240px;margin:auto}footer a{text-decoration:none;line-height:44px}footer a:hover{text-decoration:underline}footer .r span.s{margin-inline-end:auto}
+</style>
+<footer><img src="end.webp" alt="" loading="lazy"><div><h2><span class="en" lang="en">One seat is still empty. Coming soon.</span><span class="ar" lang="ar">مقعد واحد ما زال فارغاً. قريباً.</span></h2><div class="r"><span class="s" lang="en">NOVA BEYOND PICTURES</span><a href="#teaser"><span class="en" lang="en">Teaser</span><span class="ar" lang="ar">الإعلان</span></a><a href="#story"><span class="en" lang="en">Story</span><span class="ar" lang="ar">القصة</span></a><a href="#characters"><span class="en" lang="en">Characters</span><span class="ar" lang="ar">الشخصيات</span></a><a href="#music"><span class="en" lang="en">Music</span><span class="ar" lang="ar">الأغنية</span></a><a class="rl" href="#ratings" hidden><span class="en" lang="en">Ratings</span><span class="ar" lang="ar">التقييمات</span></a></div></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),R=document.documentElement;
+// language
+const setL=l=>{R.dataset.l=R.lang=l;R.dir=l==='ar'?'rtl':'ltr';$('lang').textContent=l==='ar'?'English':'العربية'};
+let l0;try{l0=localStorage.getItem('tlm-lang')}catch(e){}
+setL(l0==='ar'||l0==='en'?l0:(navigator.language||'').startsWith('ar')?'ar':'en');
+$('lang').onclick=()=>{const l=R.dataset.l==='ar'?'en':'ar';setL(l);try{localStorage.setItem('tlm-lang',l)}catch(e){}};
+// song
+const a=$('au'),f=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'),D=()=>a.duration||81.2,lab=(e,r)=>{$('pp').querySelector('.en').textContent=e;$('pp').querySelector('.ar').textContent=r};
+$('pp').onclick=()=>{if(a.paused){document.querySelector('#teaser video').pause();a.play().catch(()=>{})}else a.pause()};
+a.onplay=()=>lab('Pause','إيقاف');a.onpause=()=>lab('Play','تشغيل');a.onended=()=>{a.currentTime=0};
+a.ontimeupdate=()=>{$('sk').value=a.currentTime/D()*1000;$('tm').textContent=f(a.currentTime)};$('sk').oninput=()=>{a.currentTime=$('sk').value/1000*D();$('tm').textContent=f(a.currentTime)};
+document.querySelector('#teaser video').addEventListener('play',()=>a.pause());
+// ---------- the worlds
+const TX=(e,r)=>{const f=document.createDocumentFragment();for(const [c,x] of [['en',e],['ar',r]]){const q=document.createElement('span');q.className=c;q.lang=c;q.textContent=x;f.append(q)}return f},ar=()=>R.dataset.l==='ar',calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=Math.min(innerWidth,innerHeight)<700,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)};
+// img, exposure, fog, dolly, [lens,light,sonar,phone], narrowest width of the picture to keep, centre x, picture height on tall screens
+const WD={forest:['forest',1,.6,.12,[0,0,0,0],.66,.5,.46],watch:['empty',.34,.75,.10,[0,0,0,0],.34,.62,.5],phone:['phone',.8,.12,.10,[0,0,0,1],.64,.5,.36],photo:['photo',1,0,.05,[1,0,0,0],.64,.5,.38],price:['two',.38,.8,.08,[0,0,0,0],.5,.5,.5],whispers:['run',1.15,.6,.14,[0,1,0,0],.4,.55,.5],seats:['seats',1.1,.3,.10,[0,0,1,0],.56,.5,.42],observer:['empty',.10,.3,.02,[0,0,0,0],.3,.5,.5]};
+const secs=[...document.querySelectorAll('.w')],ws=secs.map(s=>s.dataset.w),stage=$('stage'),cv=$('gl');
+const vis={start:Date.now(),held:0,heard:new Set(),pick:null,took:0,changed:0};
+let act=0,ptr=[.5,.45],aim=[.5,.45],par=[0,0],lastMove=-1e9,hold=false,glow=0,pulse=0,sonar=[],msg=0,wt=0;
+addEventListener('pointermove',e=>{aim=[e.clientX/innerWidth,e.clientY/innerHeight];lastMove=performance.now()},{passive:true});addEventListener('pointerdown',e=>{aim=[e.clientX/innerWidth,e.clientY/innerHeight];lastMove=performance.now()},{passive:true});
+// sound, made in the page
+let ac,bus,wind,hiss,on_=false;
+const sndUI=()=>{$('snd').setAttribute('aria-pressed',on_);$('snd').replaceChildren(TX(on_?'Sound on':'Sound off',on_?'الصوت يعمل':'الصوت مغلق'))};
+const audio=()=>{if(ac)return ac;try{ac=new (window.AudioContext||webkitAudioContext)();bus=ac.createGain();bus.gain.value=0;bus.connect(ac.destination);
+  const n=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=n.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){b=b*.97+(Math.random()*2-1)*.03;d[i]=b*6}
+  const src=(f,q,type,g)=>{const s=ac.createBufferSource(),l=ac.createBiquadFilter(),v=ac.createGain();s.buffer=n;s.loop=true;l.type=type;l.frequency.value=f;l.Q.value=q;v.gain.value=g;s.connect(l).connect(v).connect(bus);s.start();return [l,v]};
+  wind=src(320,.6,'lowpass',.55);hiss=src(3200,5,'bandpass',0);const lf=ac.createOscillator(),lg=ac.createGain();lf.frequency.value=.09;lg.gain.value=170;lf.connect(lg).connect(wind[0].frequency);lf.start();
+  for(const f of [41,61.7]){const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f;v.gain.value=.05;o.connect(v).connect(bus);o.start()}}catch(e){}return ac};
+const setSnd=v=>{on_=v;sndUI();if(v)audio()?.resume();if(bus)bus.gain.setTargetAtTime(v?.5:0,ac.currentTime,.6)};$('snd').onclick=()=>setSnd(!on_);
+const thud=(g=1)=>{if(!ac||ac.state!=='running')return;const n=ac.currentTime;for(const [d,f,q] of [[0,62,.5],[.16,48,.32]]){const o=ac.createOscillator(),v=ac.createGain();o.frequency.setValueAtTime(f,n+d);o.frequency.exponentialRampToValueAtTime(f*.6,n+d+.14);v.gain.setValueAtTime(.0001,n+d);v.gain.exponentialRampToValueAtTime(q*g,n+d+.012);v.gain.exponentialRampToValueAtTime(.0001,n+d+.2);o.connect(v).connect(ac.destination);o.start(n+d);o.stop(n+d+.22)}},
+click=(f,g)=>{if(!ac||ac.state!=='running')return;const n=ac.currentTime,o=ac.createOscillator(),v=ac.createGain();o.type='square';o.frequency.value=f;v.gain.setValueAtTime(g,n);v.gain.exponentialRampToValueAtTime(.0001,n+.03);o.connect(v).connect(ac.destination);o.start(n);o.stop(n+.04)};
+$('enter').onclick=()=>{setSnd(true);$('watch').scrollIntoView()};
+for(const x of document.querySelectorAll('video,#au'))if(x.closest('#teaser,#music'))x.addEventListener('play',()=>{if(on_)setSnd(false)});
+// 1. the watch: the world moves only while a hand is on it
+let s=0,tm=0;const tick=()=>{s++;$('sec').setAttribute('transform',`rotate(${s*6} 500 588)`);pulse=1;thud();click(s%2?3100:2600,.03)},
+hOn=()=>{if(tm)return;hold=true;audio()?.resume();tick();tm=setInterval(tick,860)},hOff=()=>{clearInterval(tm);tm=0;hold=false};
+$('w').addEventListener('pointerdown',e=>{try{$('w').setPointerCapture(e.pointerId)}catch(x){}hOn()});for(const x of['pointerup','pointercancel','lostpointercapture','blur'])$('w').addEventListener(x,hOff);
+$('w').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();hOn()}});$('w').addEventListener('keyup',hOff);$('w').addEventListener('contextmenu',e=>e.preventDefault());
+// 2. the phone: drawn onto the glass of the real phone in the picture
+const pc=document.createElement('canvas');pc.width=1024;pc.height=512;const px=pc.getContext('2d');let shown=-1,shl='';
+const M=()=>ar()?['الغابة. الطاولة الحجرية.','6:00 مساءً','تعال وحدك.']:['The forest. The stone table.','6:00 PM','Come alone.'];
+const drawPhone=n=>{const L=M(),w=1024;px.fillStyle='#000';px.fillRect(0,0,w,512);if(n<=0)return;const g=px.createRadialGradient(512,256,40,512,256,620);g.addColorStop(0,'#22302d');g.addColorStop(1,'#0a100f');px.fillStyle=g;px.fillRect(0,0,w,512);
+  px.textAlign='center';px.direction=ar()?'rtl':'ltr';px.fillStyle='#aebdb6';px.font='500 34px "Alegreya Sans",Tajawal,sans-serif';px.fillText(ar()?'مرسل مجهول':'Unknown sender',512,92);let k=n;px.fillStyle='#f3eee2';L.forEach((q,i)=>{const c=q.slice(0,Math.max(0,k));k-=q.length;px.font=(i===2?'600 84px':'400 58px')+' Cinzel,"El Messiri",serif';px.fillText(c,512,[196,284,410][i])})};
+const ring=()=>{if(msg)return;msg=performance.now();$('tap').replaceChildren(TX('Read it again','اقرأها مرة أخرى'));$('msgt').textContent=M().join(' ');for(let i=0;i<3;i++)setTimeout(()=>click(140,.09),i*140)};
+$('tap').onclick=()=>{audio()?.resume();msg=0;ring()};
+// 4. the choice
+const NM=[['Adam','آدم'],['Ziad','زياد'],['Sami','سامي']];$('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;if(vis.pick!==null&&vis.pick!==n)vis.changed++;if(vis.pick===null)vis.took=(Date.now()-(vis.at||Date.now()))/1000;vis.pick=n;$('pick').classList.add('done');for(const c of $('pick').children){c.classList.toggle('x',c!==b);c.setAttribute('aria-pressed',c===b)}pulse=1;thud(1.2);$('noted').replaceChildren(TX(vis.changed?'You changed your mind. Noted.':'Noted.',vis.changed?'غيّرت رأيك. تم التسجيل.':'تم التسجيل.'));fileUI()};
+// 6. touch the dark
+const drop=(x,y)=>{sonar.unshift([x,y,0]);sonar.length=Math.min(sonar.length,4);thud(.9);pulse=.5};$('sw').addEventListener('click',e=>{audio()?.resume();drop(e.clientX/innerWidth,e.clientY/innerHeight)});
+// 7. the monitors
+const P=[['observer','The Observer','المراقب','No name. No face. No reason given.','بلا اسم، وبلا وجه، وبلا تفسير.'],['adam','Adam','آدم','The first to raise his voice, and the last to walk away.','أول من يرفع صوته، وآخر من يغادر.'],['ziad','Ziad','زياد','He wants the three of them to leave together.','يريد أن يخرج الثلاثة معاً.'],['sami','Sami','سامي','He notices everything. The forest has noticed that.','يلاحظ كل شيء. والغابة لاحظت ذلك.']],wall=document.querySelector('.wall'),mv=$('main').querySelector('video');
+const feed=(i,c,r)=>{const b=document.createElement('button'),n=document.createElement('span');b.type='button';b.style.cssText=small?'':`grid-column:${c};grid-row:${r}`;b.dataset.i=i;let m;if(i){m=document.createElement('video');m.muted=m.loop=m.playsInline=true;m.preload='none';m.src=`m-${P[i][0]}.mp4`;m.poster=P[i][0]+'.webp'}else{m=new Image();m.src='observer.webp';m.alt=''}n.append(TX(P[i][1],P[i][2]));b.append(m,n);b.onclick=()=>sel(i);wall.append(b)};
+feed(1,1,1);feed(2,1,2);feed(3,1,3);feed(0,3,1);const fl=document.createElement('div');fl.id='file';wall.append(fl);
+const sel=i=>{$('main').querySelector('img').hidden=!!i;mv.hidden=!i;if(i){mv.src=`m-${P[i][0]}.mp4`;mv.poster=P[i][0]+'.webp';if(!calm)mv.play().catch(()=>{})}else mv.pause();$('main').querySelector('h3').replaceChildren(TX(P[i][1],P[i][2]));$('main').querySelector('p').replaceChildren(TX(P[i][3],P[i][4]));wall.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));click(900,.02)};sel(0);
+const fileUI=()=>{const T_=Math.floor((Date.now()-vis.start)/1000),mm=Math.floor(T_/60)+':'+String(T_%60).padStart(2,'0'),h=Math.round(vis.held),r=[[['Time inside','الوقت هنا'],[mm,mm]],[['Held the watch','أمسكت الساعة'],h?[h+' s',h+' ث']:['Never','أبداً']],[['Whispers heard','همسات سمعتها'],[vis.heard.size+' of 5',vis.heard.size+' من 5']],[['Left behind','تركت خلفك'],vis.pick===null?['Nobody yet','لا أحد بعد']:[NM[vis.pick][0]+', in '+vis.took.toFixed(1)+' s',NM[vis.pick][1]+'، خلال '+vis.took.toFixed(1)+' ث']]];
+  const b=document.createElement('b'),d=document.createElement('dl');b.append(TX('You','أنت'));for(const [k,v] of r){const q=document.createElement('div'),x=document.createElement('dt'),y=document.createElement('dd');x.append(TX(...k));y.append(TX(...v));q.append(x,y);d.append(q)}fl.replaceChildren(b,d)};fileUI();
+// the rail
+secs.forEach(q=>{const a=document.createElement('a');a.href='#'+q.id;a.tabIndex=-1;$('rail').append(a)});
+// ---------- drawing
+const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}',FS=`precision highp float;
+uniform vec2 R,M,Pm;uniform float T,K,U,Rad;uniform sampler2D A,Ad,B,Bd,L,S;uniform vec4 fa,fb,ga,gb,ha,hb;uniform vec3 N[4];uniform mat3 H;
+float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+float fb_(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}
+vec3 world(sampler2D tx,sampler2D dp,vec2 p,vec4 f,vec4 g,vec4 h){
+ vec2 q=vec2(f.x+(p.x-.5)*f.z,.5+(p.y-f.y)*f.w),u=q;float z=.5;
+ for(int i=0;i<4;i++){z=texture2D(dp,clamp(u,.002,.998)).r;u=vec2(f.x,.5)+(q-vec2(f.x,.5))*(1.-g.z*(.35+.65*z))-Pm*vec2(.016,.010)*(z-.3);}
+ vec2 c0=clamp(u,.001,.999);vec3 c=texture2D(tx,c0).rgb;vec2 asp=vec2(R.x/R.y,1.);float r=length((p-M)*asp);
+ if(h.x>.01){float m=smoothstep(Rad,Rad-.006,r)*h.x;vec3 l=texture2D(L,c0).rgb;c=mix(c,l,m);float e=exp(-pow((r-Rad)*150.,2.));c=mix(c*(1.-.35*smoothstep(Rad+.09,Rad,r)*step(Rad,r)),vec3(.72,.62,.42),e*.85*h.x);}
+ if(h.w>.01){vec3 k=H*vec3(u,1.);vec2 s=k.xy/k.z;vec2 e=smoothstep(vec2(0.),vec2(.03,.05),s)*smoothstep(vec2(1.),vec2(.97,.95),s);float in_=e.x*e.y;c=mix(c*(1.+.0*h.w),texture2D(S,clamp(s,0.,1.)).rgb+c*.25,in_*h.w);vec2 o=max(abs(s-.5)-.5,0.);c+=c*vec3(.55,.75,.72)*exp(-length(o*vec2(1.6,1.))*5.)*(1.-in_)*h.w*1.3;}
+ c*=g.x;
+ float n=fb_(vec2(u.x*3.2+T*.035,u.y*4.6-T*.012))*fb_(vec2(u.x*5.-T*.02,u.y*3.+T*.01+4.));c=mix(c,vec3(.36,.45,.45)*min(1.,g.x*1.2),clamp(g.y*n*3.2*smoothstep(.62,.04,z)*smoothstep(.02,.42,u.y),0.,.8));
+ c*=mix(1.,.035+1.5*exp(-r*r*.49/(Rad*Rad)),h.y);
+ if(h.z>.01){float s=0.;for(int i=0;i<4;i++){if(N[i].z<0.)continue;float d=length((p-N[i].xy)*asp)+(1.-z)*1.1,a=N[i].z*.62;s+=(exp(-pow((d-a)*16.,2.))*1.5+smoothstep(a,a-.12,d)*.95)*exp(-N[i].z*.42);}c*=mix(1.,.06+min(s,1.7),h.z);}
+ if(f.w>1.){float e=smoothstep(0.,.16,q.y)*smoothstep(1.,.80,q.y);c=mix(vec3(.031,.047,.043),c,e);}
+ return c;}
+void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/R;float t=fb_(p*vec2(3.*R.x/R.y,3.)+vec2(T*.05,0.));float k=smoothstep(-.12,.12,K*1.5-.25-t);vec3 c;
+ if(k<=.001)c=world(A,Ad,p,fa,ga,ha);else if(k>=.999)c=world(B,Bd,p,fb,gb,hb);else{c=mix(world(A,Ad,p,fa,ga,ha),world(B,Bd,p,fb,gb,hb),k);c+=vec3(.07,.09,.09)*k*(1.-k)*4.;}
+ vec2 v=p-.5;float vg=dot(v,v);c*=1.-vg*.75;c+=vec3(.34,.03,.02)*U*smoothstep(.12,.6,vg);c+=(h2(gl_FragCoord.xy+fract(T)*91.)-.5)*.028;gl_FragColor=vec4(c,1.);}`;
+let gl=null,un={},ok=false,tex={},scale=small?.8:1,slow=0;
+const load=(n,f)=>{if(tex[n])return tex[n];const t=tex[n]={t:gl.createTexture(),r:false};gl.bindTexture(gl.TEXTURE_2D,t.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([8,12,11]));const i=new Image();i.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,t.t);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,i);par_();t.r=true};i.src=f;return t},
+par_=()=>{for(const [a,b] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b)},
+pic=n=>load(n,`w-${n}${small?'-s':''}.webp`),dep=n=>load('d'+n,`d-${n}.jpg`);
+const boot=()=>{try{gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'})}catch(e){}if(!gl)return false;const pr=gl.createProgram();for(const [ty,s_] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const q=gl.createShader(ty);gl.shaderSource(q,s_);gl.compileShader(q);if(!gl.getShaderParameter(q,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(q));return false}gl.attachShader(pr,q)}gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  for(const n of 'R M Pm T K U Rad A Ad B Bd L S fa fb ga gb ha hb N H'.split(' '))un[n]=gl.getUniformLocation(pr,n);['A','Ad','B','Bd','L','S'].forEach((n,i)=>gl.uniform1i(un[n],i));gl.uniformMatrix3fv(un.H,false,[2.12181,1.57638,.01461,-.31313,3.1561,.20116,-.34392,-1.80148,1]);
+  drawPhone(0);tex.S={t:gl.createTexture()};tex={};pic('forest');dep('forest');S_=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,S_);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,pc);par_();return true};let S_;
+const nogl=()=>{ok=false;R.classList.add('nogl');secs.forEach(q=>{q.querySelector('.s').style.backgroundImage=`linear-gradient(#050807${q.id==='top'||q.id==='story'?'22':'99'},#050807aa),url(w-${WD[q.dataset.w][0]}-s.webp)`})};
+if(boot()){ok=true}else nogl();cv.addEventListener('webglcontextlost',e=>{e.preventDefault();nogl()});
+const fit=()=>{const d=Math.min(devicePixelRatio||1,1.5)*scale,w=Math.round(stage.clientWidth*d),h=Math.round(stage.clientHeight*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}};
+const lc=$('lv'),lx=lc.getContext('2d'),LV=Array.from({length:small?16:34},()=>({x:Math.random(),y:Math.random(),z:.25+Math.random()**2,a:Math.random()*6,b:Math.random()*6,c:Math.random()}));
+const frm=(w,a)=>{const v=a/(16/9),mn=w[5];let vw=Math.min(1,v)*.94;if(vw<mn)vw=mn;const vh=vw/v,cx=cl(w[6],vw/2+.02,1-vw/2-.02);return [vw>=.95?.5:cx,vh>1?w[7]:.5,vw,vh]};
+let prev=0,seen=true;new IntersectionObserver(e=>{seen=e[0].isIntersecting;$('rail').hidden=!seen;if(seen)requestAnimationFrame(loop)}).observe($('worlds'));
+let going=false;const loop=now=>{if(going)return;going=true;requestAnimationFrame(t=>{going=false;if(seen&&!document.hidden)frame(t),loop()})};document.addEventListener('visibilitychange',()=>{if(!document.hidden)loop()});
+const frame=now=>{const dt=Math.min(.05,(now-prev)/1000||.016),raw=(now-prev);prev=now;const vh=innerHeight;
+  // which two worlds, and how far through the cut
+  let i=0;for(let k=0;k<secs.length;k++)if(secs[k].getBoundingClientRect().top<=vh*.5)i=k;const near=(k)=>secs[k].getBoundingClientRect();let a=i,b=i,mixv=0;const top=near(i).top,bot=near(i).bottom;
+  if(top>-vh*.0&&i>0){a=i-1;b=i;mixv=sm(1-top/vh)}else if(bot<vh&&i<secs.length-1){a=i;b=i+1;mixv=sm(1-bot/vh)}
+  secs.forEach((q,k)=>{const v=k===a&&k!==b?cl(1-mixv*2.4):k===b&&a!==b?cl(mixv*2.4-1.4):1,e=q.firstElementChild;if(e.dataset.v!==v.toFixed(2)){e.dataset.v=v.toFixed(2);e.style.opacity=v}});
+  if(i!==act){act=i;[...$('rail').children].forEach((q,k)=>q.classList.toggle('on',k===i));wt=0;const w=ws[i];if(w==='price'&&!vis.at)vis.at=Date.now();const v=w==='observer';wall.querySelectorAll('video').forEach(m=>{if(v&&!calm&&!m.hidden){m.play().catch(()=>{})}else m.pause()});
+    if(ac){wind[1].gain.setTargetAtTime(w==='observer'?.12:w==='whispers'?.3:.55,ac.currentTime,.8)}}
+  wt+=dt;const w=ws[act],live=w==='watch'?(hold?1.6:0):1;glow+=((hold?1:0)-glow)*Math.min(1,dt*(hold?.9:2.6));pulse*=Math.exp(-dt*3.4);if(!calm)T_+=dt*live;if(hold)vis.held+=dt;if(w==='observer'&&Math.floor(wt)!==Math.floor(wt-dt))fileUI();
+  // the hand; when it rests, the light wanders alone
+  const idle=now-lastMove>3200||calm,g=idle&&(w==='photo'||w==='whispers')?[.5+.26*Math.sin(now*.00042),(w==='photo'?.40:.38)+.13*Math.sin(now*.00071+1)]:aim;for(const k of[0,1]){ptr[k]+=(g[k]-ptr[k])*Math.min(1,dt*(idle?1.6:9));par[k]+=((calm?0:(aim[k]-.5)*2)-par[k])*Math.min(1,dt*2.4)}
+  if(w==='phone'&&wt>1.4&&!msg)ring();const L=M().join('').length,ch=msg?Math.floor((now-msg-420)/52):0,c_=msg?cl(ch,1,L):0,ky=R.dataset.l;if(c_!==shown||ky!==shl){shown=c_;shl=ky;drawPhone(c_);if(ok){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,S_);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,pc)}}
+  for(const q of sonar)q[2]+=dt;sonar=sonar.filter(q=>q[2]<7);if(w==='seats'&&(!sonar.length||(sonar[0][2]>4.6)))drop(.5+.3*(Math.random()-.5),.5);
+  if(w==='whispers'){let near_=0;for(const [k,e] of [...$('wd').children].entries()){const x=parseFloat(e.style.left)/100,y=parseFloat(e.style.top)/100,d=Math.hypot((x-ptr[0])*innerWidth/vh,y-ptr[1]),v=cl(1.25-d*(small?8:4.6));e.style.opacity=v;near_=Math.max(near_,v);if(v>.72)vis.heard.add(k)}if(ac&&on_)hiss[1].gain.setTargetAtTime(near_*(.5+.5*Math.random())*.9,ac.currentTime,.05)}else if(ac)hiss[1].gain.setTargetAtTime(0,ac.currentTime,.2);
+  if(ok){fit();if(raw>30&&raw<200){if(++slow>40&&scale>.45){scale*=.8;slow=0}}else slow=Math.max(0,slow-1);const A_=WD[ws[a]],B_=WD[ws[b]],as=cv.width/cv.height,ex=(n,q)=>q[1]*(n==='watch'?1+glow*1.7:1),pr_=k=>{const r=near(k),l=r.height-vh;return cl(-r.top/l,-.3,1.3)};
+    const U4=(n,v)=>gl.uniform4f(un[n],...v),bind=(k,t)=>{gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_2D,t)};bind(0,pic(A_[0]).t);bind(1,dep(A_[0]).t);bind(2,pic(B_[0]).t);bind(3,dep(B_[0]).t);if(A_[4][0]||B_[4][0])bind(4,pic('now').t);bind(5,S_);const nx=WD[ws[Math.min(ws.length-1,act+1)]][0];pic(nx);dep(nx);if(ws[act+1]==='photo')pic('now');
+    gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(un.R,cv.width,cv.height);gl.uniform2f(un.M,...ptr);gl.uniform2f(un.Pm,...par);gl.uniform1f(un.T,T_);gl.uniform1f(un.K,mixv);gl.uniform1f(un.U,pulse*(calm?0:.8));gl.uniform1f(un.Rad,small?.115:.17);U4('fa',frm(A_,as));U4('fb',frm(B_,as));U4('ga',[ex(ws[a],A_),A_[2],calm?0:A_[3]*pr_(a),0]);U4('gb',[ex(ws[b],B_),B_[2],calm?0:B_[3]*pr_(b),0]);const hh=q=>[q[4][0],q[4][1],q[4][2],q[4][3]*(shown>0?1:0)];U4('ha',hh(A_));U4('hb',hh(B_));
+    const N=new Float32Array(12).fill(-1);sonar.forEach((q,k)=>N.set(q,k*3));gl.uniform3fv(un.N,N);gl.drawArrays(gl.TRIANGLES,0,3);stage.classList.toggle('on',!!tex.forest?.r)}
+  // leaves in the air
+  const lw=stage.clientWidth,lh=stage.clientHeight;if(lc.width!==lw||lc.height!==lh){lc.width=lw;lc.height=lh}lx.clearRect(0,0,lw,lh);const al=['forest','watch','price','whispers'].includes(w)?1:0;la+=(al-la)*Math.min(1,dt*2);if(la>.02&&!calm)for(const q of LV){const v=dt*live;q.y+=v*.055*q.z*1.4;q.x+=v*(.02+.018*Math.sin(T_*.7+q.b))*q.z;q.a+=v*(.8+q.c);q.b+=v*1.7;if(q.y>1.05){q.y=-.05;q.x=Math.random()*1.1-.1}if(q.x>1.05)q.x=-.05;const z=5+q.z*13,x=(q.x-par[0]*.03*q.z)*lw,y=(q.y-par[1]*.02*q.z)*lh;lx.save();lx.translate(x,y);lx.rotate(q.a);lx.scale(1,.25+.75*Math.abs(Math.cos(q.b)));let br=1;if(w==='whispers')br=cl(1.2-Math.hypot(x/lh-ptr[0]*lw/lh,q.y-ptr[1])*(small?7:4));else if(w!=='forest')br=.45+glow*.5;lx.globalAlpha=la*br*(.45+q.z*.45);lx.fillStyle=q.c>.5?'#7a4420':'#5b3a1e';lx.beginPath();lx.moveTo(-z,0);lx.quadraticCurveTo(0,-z*.62,z,0);lx.quadraticCurveTo(0,z*.62,-z,0);lx.fill();lx.restore()}};
+let T_=3,la=0;loop();
+
+// ratings: one document per signed-in person, shown only where they can really be stored
+const T=(e,r)=>{const f=document.createDocumentFragment();for(const [c,x] of [['en',e],['ar',r]]){const q=document.createElement('span');q.className=c;q.lang=c;q.textContent=x;f.append(q)}return f},say=(e,r)=>$('rmsg').replaceChildren(T(e,r)),
+pick=()=>+(document.querySelector('[name=stars]:checked')||{}).value||0,paint=n=>document.querySelectorAll('#stars svg').forEach((v,i)=>v.classList.toggle('f',i<n));
+$('stars').addEventListener('change',()=>paint(pick()));$('stars').addEventListener('pointerover',e=>{const l=e.target.closest('label');if(l&&e.pointerType==='mouse')paint(+l.firstChild.value)});$('stars').addEventListener('pointerleave',()=>paint(pick()));
+const show=(rows,me)=>{const ok=rows.filter(r=>r.stars>=1&&r.stars<=5),n=ok.length;$('none').hidden=n>0;$('sum').hidden=!n;$('rlist').replaceChildren();if(!n)return;
+  $('avg').textContent=(ok.reduce((p,r)=>p+r.stars,0)/n).toFixed(1);$('cnt').replaceChildren(T(n===1?'1 rating':n+' ratings','عدد التقييمات: '+n));
+  $('bars').replaceChildren(...[5,4,3,2,1].map(k=>{const c=ok.filter(r=>Math.round(r.stars)===k).length,d=document.createElement('div'),a=document.createElement('span'),i=document.createElement('i'),b=document.createElement('span');d.className='row';a.textContent=k;b.textContent=c;i.style.setProperty('--w',c/n*100+'%');d.append(a,i,b);return d}));
+  for(const r of ok.filter(r=>typeof r.text==='string'&&r.text.trim())){const li=document.createElement('li'),h=document.createElement('div'),p=document.createElement('p'),nm=document.createElement('span'),sv=document.createElement('span');h.className='h';nm.dir=p.dir='auto';if(r.name)nm.textContent=String(r.name).slice(0,40);else nm.append(T('A viewer','مشاهد'));sv.style.display='flex';for(let i=0;i<Math.round(r.stars);i++){const v=document.querySelector('#stars svg').cloneNode(true);v.setAttribute('class','st f');sv.append(v)}h.append(nm,sv);p.textContent=r.text.slice(0,280);li.append(h,p);$('rlist').append(li)}};
+(async()=>{const c=self.claude;if(!c?.use)return;const [db,u]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;
+  let first=true,mine=false;const open=()=>{$('ratings').hidden=false;document.querySelectorAll('.rl').forEach(e=>e.hidden=false)};
+  db.collection('ratings').limit(500).onSnapshot(q=>{const rows=q.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(+y.at||0)-(+x.at||0));open();show(rows);const m=rows.find(r=>r.id===id);
+    if(m){mine=true;$('rb').replaceChildren(T('Update rating','حدّث التقييم'));if(first&&!pick()){const e=$('s'+m.stars);if(e)e.checked=true;paint(pick());$('rn').value=m.name||'';$('rt').value=m.text||''}}if(!q.metadata?.fromCache)first=false},()=>{});
+  $('rf').addEventListener('submit',async e=>{e.preventDefault();const n=pick();if(!n)return say('Choose a number of stars first.','اختر عدد النجوم أولاً.');$('rb').disabled=true;say('Sending…','جارٍ الإرسال…');
+    try{await db.doc('ratings/'+id).set({stars:n,name:$('rn').value.trim().slice(0,40),text:$('rt').value.trim().slice(0,280),at:Date.now()});say('Thank you. Your rating is in.','شكراً لك. وصل تقييمك.')}catch(x){say('Your rating was not saved. This account cannot add ratings here.','لم يُحفظ تقييمك. هذا الحساب لا يستطيع إضافة تقييم هنا.')}$('rb').disabled=false});
+})().catch(()=>{});
+}
+</script>
+</body></html>
